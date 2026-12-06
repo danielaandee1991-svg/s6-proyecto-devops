@@ -71,3 +71,7 @@ Se ejecuta en `push` y `pull_request` hacia `main`: validación de `compose.yaml
 
 ## Flujo de trabajo
 Ramas `feature/*` → commits pequeños → Pull Request hacia `main` → pipeline en verde → merge.
+
+## Evidencias
+Las capturas de pantalla de la ejecución y verificación se guardan en la carpeta `evidencias/`.
+
