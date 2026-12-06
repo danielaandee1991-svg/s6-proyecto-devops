@@ -1,0 +1,82 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # 1) Validar la sintaxis y coherencia de compose.yaml
+  validar-config:
+    name: Validar compose.yaml
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: docker compose config
+        run: docker compose config -q && echo "compose.yaml válido"
+
+  # 2) Construir las imágenes de ambos servicios
+  build:
+    name: Build de imágenes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Construir imágenes frontend y api
+        run: docker compose build
+
+  # 3) Pruebas: unitarias de la API y comprobación de endpoints en contenedores
+  test:
+    name: Pruebas
+    runs-on: ubuntu-latest
+    needs: [validar-config, build]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias de prueba
+        run: pip install -r api/requirements-dev.txt
+      - name: Pruebas unitarias de la API
+        run: pytest api/tests -v
+      - name: Levantar servicios
+        run: docker compose up -d --build
+      - name: Esperar a que los servicios estén sanos
+        run: |
+          for i in $(seq 1 30); do
+            docker compose ps --format '{{.Service}} {{.Health}}' | grep -v healthy || break
+            sleep 2
+          done
+          docker compose ps
+      - name: Probar endpoint /health
+        run: curl -fsS http://localhost:8080/health
+      - name: Probar endpoint /api/documentos
+        run: curl -fsS http://localhost:8080/api/documentos
+      - name: Mostrar logs si falla
+        if: failure()
+        run: docker compose logs
+      - name: Detener servicios
+        if: always()
+        run: docker compose down
+
+  # 4) Despliegue SIMULADO: solo muestra el procedimiento, no publica nada
+  deploy-simulado:
+    name: Deploy simulado
+    runs-on: ubuntu-latest
+    needs: [test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Mostrar procedimiento de despliegue (simulado)
+        run: |
+          echo "=== DEPLOY SIMULADO (no se publica en servidores externos) ==="
+          echo "1) git pull origin main"
+          echo "2) docker compose pull   # o: docker compose build"
+          echo "3) docker compose up -d --build"
+          echo "4) docker compose ps && curl -fsS http://localhost:8080/health"
+          echo "Despliegue simulado finalizado correctamente."

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de documentos | Unidad Administrativa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Catálogo de documentos de consulta</h1>
+    <p>Unidad administrativa · versión única y verificable (datos simulados)</p>
+    <span id="estado" class="estado pendiente">Verificando servicio…</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="categoria">Filtrar por categoría</label>
+      <select id="categoria"><option value="">Todas</option></select>
+      <p id="resumen" class="resumen"></p>
+      <table>
+        <thead><tr><th>ID</th><th>Documento</th><th>Categoría</th><th>Versión</th><th>Estado</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+      <p id="error" class="error" hidden>No fue posible obtener los datos desde la API.</p>
+    </section>
+  </main>
+
+  <footer>Proyecto DevOps – IACC 2026 · Navegador → frontend (Nginx) → api (Flask)</footer>
+  <script src="app.js"></script>
+</body>
+</html>

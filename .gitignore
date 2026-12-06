@@ -1,0 +1,24 @@
+# Variables de entorno reales
+.env
+*.env
+!.env.example
+
+# Credenciales y claves
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log

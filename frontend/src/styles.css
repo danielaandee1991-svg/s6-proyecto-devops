@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f3f6f9; color: #1f2933; }
+header { background: #1f4e79; color: #fff; text-align: center; padding: 24px 12px; }
+header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.estado { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 14px; font-weight: bold; background: #fff; }
+.estado.ok { color: #1b7f3b; } .estado.fallo { color: #b3261e; } .estado.pendiente { color: #7a6a00; }
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+label { font-weight: bold; margin-right: 8px; }
+select { padding: 8px; border: 1px solid #aab7c4; border-radius: 6px; }
+.resumen { color: #52606d; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e1e6eb; }
+th { background: #e8eef4; }
+.error { background: #fdecea; border-left: 4px solid #b3261e; padding: 10px; }
+footer { text-align: center; color: #52606d; font-size: .85rem; padding: 18px; }
